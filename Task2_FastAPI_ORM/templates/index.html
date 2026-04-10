@@ -4,17 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FastAPI + SQLAlchemy</title>
+    <style>
+        .honeypot-field { display: none; }
+    </style>
 </head>
 <body>
 
     <h2>User Form (FastAPI)</h2>
     <form action="/submit" method="post">
+        <div class="honeypot-field">
+            <input type="text" id="website" name="website">
+        </div>
+
         <label for="first_name">First Name:</label><br>
         <input type="text" id="first_name" name="first_name" required><br><br>
         
         <label for="last_name">Last Name:</label><br>
         <input type="text" id="last_name" name="last_name" required><br><br>
         
+        <input type="hidden" id="visitor_id" name="visitor_id">
+
         <input type="submit" value="Submit">
     </form>
     
