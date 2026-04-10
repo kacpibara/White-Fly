@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task 1 Asynchronously (Celery)</title>
 </head>
+
 <body>
-    <h2>User Form - ASYNC Version (Celery + Redis)</h2>
-    
+    <h2>User Form (Async)</h2>
+
     <form action="/submit_async" method="post">
-        <label for="firstName">First Name:</label><br>
-        <input type="text" id="firstName" name="firstName" required><br><br>
-        <label for="lastName">Last Name:</label><br>
-        <input type="text" id="lastName" name="lastName" required><br><br>
+        <label for="first_name">First Name:</label><br>
+        <input type="text" id="first_name" name="first_name" required><br><br>
+
+        <label for="last_name">Last Name:</label><br>
+        <input type="text" id="last_name" name="last_name" required><br><br>
+
         <input type="submit" value="Submit via Celery">
     </form>
-    
+
 </body>
+
 </html>

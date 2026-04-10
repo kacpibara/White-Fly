@@ -1,22 +1,21 @@
-from App import celery, get_db_connection
+import logging
+from app import celery
+from database import get_db_cursor
+
+logger = logging.getLogger(__name__)
 
 @celery.task
 def insert_user_task(first_name, last_name):
-    print(f"Celery: Zapisuję {first_name} {last_name} do bazy...")
-    conn = get_db_connection()
-    cursor = conn.cursor()
+    logger.info(f"Celery: Rozpoczynam zapis {first_name} {last_name} do bazy...")
+    
     try:
-        cursor.execute(
-            "INSERT INTO users (first_name, last_name) VALUES (%s, %s);",
-            (first_name, last_name)
-        )
-        conn.commit()
-        print("Celery: Zapis zakończony sukcesem!")
-        return f"Celery: Użytkownik {first_name} {last_name} zapisany do bazy."
+        with get_db_cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO users (first_name, last_name) VALUES (%s, %s);",
+                (first_name, last_name)
+            )
+        logger.info("Celery: Zapis zakonczony sukcesem!")
+        return f"Uzytkownik {first_name} {last_name} pomyslnie zapisany."
     except Exception as e:
-        conn.rollback()
-        print(f"Celery BŁĄD: {e}")
-        raise Exception(f"Celery BŁĄD: {e}")
-    finally:
-        cursor.close()
-        conn.close()
+        logger.error(f"Celery napotkał BLĄD: {e}")
+        raise Exception(f"Celery BLĄD: {e}")
